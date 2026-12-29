@@ -60,7 +60,7 @@ python -m src.monitor
 ## Key Configuration
 - **config.py**: single source of truth — `MLFLOW_TRACKING_URI`, `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA_TOPIC`, `SCORE_URL`, `MODEL_NAME`, `MODEL_ALIAS`, `EMBEDDING_DIM`, `TRAIN_FRAC`, `FRAUD_THRESHOLD` (env-var overridable where it matters)
 - **docker-compose.yml**: Kafka (KRaft, no Zookeeper) on `localhost:9092`, MLflow server on `localhost:5000` (sqlite backend `mlflow.db`)
-- **MLflow**: Models registered as `fraud-detector` (tabular XGB) and `fraud-detector-graph` (GraphSAGE+XGB). The API serves `fraud-detector-graph` by default (`config.MODEL_NAME`)
+- **MLflow**: Models registered as `fraud-detector` (tabular XGB) and `fraud-detector-graph` (GraphSAGE+XGB). The API serves `fraud-detector` (tabular) by default; set env var `MODEL_NAME=fraud-detector-graph` to serve the graph variant
 - **Champion alias**: `champion` (promoted automatically if AUC-PR improves by >0.01 AND recall maintained — both pipelines)
 
 ## Key Files & Architecture
